@@ -30,22 +30,52 @@ function card(d) {
 }
 
 function openViewer(d) {
-  const url = new URL(d.file, location.href).href;
-  const isPdf = /\.pdf$/i.test(d.file);
-  // Word and PowerPoint need Microsoft's online viewer, which only works on a live website
-  const local = location.protocol === 'file:' || ['localhost', '127.0.0.1'].includes(location.hostname);
-  if (!isPdf && local) {
-    alert('Word and PowerPoint viewing works after the site is online. You can download the file now.');
-    return;
-  }
-  const src = isPdf ? url : 'https://view.officeapps.live.com/op/view.aspx?src=' + encodeURIComponent(url);
-  $('vtitle').textContent = d.title;
-  $('vframe').src = src;
-  $('vopen').href = src;
-  $('viewer').showModal();
+
+    const url = new URL(d.file, location.href).href;
+    const isPdf = /\.pdf$/i.test(d.file);
+
+    const local = location.protocol === 'file:' ||
+        ['localhost', '127.0.0.1'].includes(location.hostname);
+
+    if (!isPdf && local) {
+        alert('Word and PowerPoint viewing works after the site is online. You can download the file now.');
+        return;
+    }
+
+    const src = isPdf
+        ? url
+        : 'https://view.officeapps.live.com/op/view.aspx?src=' +
+          encodeURIComponent(url);
+
+    // Create the antique treasure chest animation
+    const intro = document.createElement('div');
+    intro.id = 'treasure-intro';
+
+    intro.innerHTML = `
+        <div class="treasure-chest">
+            <div class="chest-glow"></div>
+            <div class="chest-base"></div>
+            <div class="chest-lid"></div>
+            <div class="chest-lock"></div>
+        </div>
+    `;
+
+    document.body.appendChild(intro);
+
+    // Open the selected document after the chest animation
+    setTimeout(() => {
+
+        intro.remove();
+
+        $('vtitle').textContent = d.title;
+        $('vframe').src = src;
+        $('vopen').href = src;
+
+        $('viewer').showModal();
+
+    }, 1800);
+
 }
-$('vclose').onclick = () => $('viewer').close();
-$('viewer').onclose = () => $('vframe').src = 'about:blank';
 
 function render() {
   const q = $('search').value.trim().toLowerCase();
