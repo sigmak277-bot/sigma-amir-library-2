@@ -52,7 +52,7 @@ const DOCUMENTS = [
 
     {
        title: "Civics & CE",
-       category: "HFP",
+       category: "Rest",
        date: "2026-12-29",
        description: "Citizenship & 5c framework study notes.",
        file: "CCE Finals.pdf"
