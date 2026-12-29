@@ -6,20 +6,20 @@ const DOCUMENTS = [
     category: "Study Notes",
     date: "2026-12-29",
     description: "Stats notes according to finals pattern.",
-    file: "docs/Statistics Finals.pdf"
+    file: "Statistics Finals.pdf"
   },
   {
     title: "English ",
     category: "Study Notes",
     date: "2026-12-28",
-    description: "Placeholder content. A PowerPoint example.",
-    file: "docs/English Finals.pdf"
+    description: "English prep for finals.",
+    file: "English Finals.pdf"
   },
   {
     title: "ECD ",
     category: "Study Notes",
     date: "2026-12-27",
-    description: "Placeholder content. A Word example.",
-    file: "docs/ECD part 2.pdf"
+    description: "Detailed notes after mids syllabus.",
+    file: "ECD part 2.pdf"
   },
 ];
