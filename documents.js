@@ -2,24 +2,24 @@
 // date format: YYYY-MM-DD. file: the exact name and folder (capital letters matter).
 const DOCUMENTS = [
   {
-    title: "Sample Study Note (placeholder)",
+    title: "Statistics (placeholder)",
     category: "Study Notes",
     date: "2026-12-29",
     description: "Placeholder content. Replace with your own document.",
-    file: "docs/sample-note.pdf"
+    file: "docs/Statistics Finals.pdf"
   },
   {
-    title: "Sample Presentation (placeholder)",
-    category: "Presentations",
+    title: "English (placeholder)",
+    category: "Study Notes",
     date: "2026-12-28",
     description: "Placeholder content. A PowerPoint example.",
-    file: "docs/sample-slides.pptx"
+    file: "docs/English Finals.pdf"
   },
   {
-    title: "Sample Article (placeholder)",
-    category: "Articles",
+    title: "ECD (placeholder)",
+    category: "Study Notes",
     date: "2026-12-27",
     description: "Placeholder content. A Word example.",
-    file: "docs/sample-article.docx"
+    file: "docs/ECD part 2.pdf"
   },
 ];
