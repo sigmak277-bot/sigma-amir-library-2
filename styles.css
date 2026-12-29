@@ -1,5 +1,5 @@
 /* Σ-AMIR | styles.css */
-@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;800&family=Playfair+Display:ital,wght@1,600;1,800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter+Tight:wght@400;600;800&family=Playfair+Display:ital,wght@1,600;1,800&display=swap");
 
 /* ========== 1. VARIABLES (change colors here) ========== */
 :root{
@@ -369,4 +369,177 @@ iframe{flex:1;width:100%;border:0}
         animation-duration: 0.01ms !important;
         animation-delay: 0ms !important;
     }
+}
+
+/* ============================================================
+   13. OLD KINGS THEME
+   Applies below the hero only. Header, hero and GIF are unchanged.
+   Delete this whole section to go back to the old look.
+   ============================================================ */
+:root{
+  --parch:#f1e0b5;
+  --parch-light:#faefd0;
+  --parch-dark:#c9a565;
+  --sepia:#3b2712;
+  --sepia-soft:#6e512c;
+  --gold:#c9a13b;
+  --gold-light:#f3d98a;
+  --wine:#6e1414;
+  --wood:#3a2010;
+  --royal-title:"Cinzel","Times New Roman",serif;
+  --royal-body:"EB Garamond",Georgia,serif;
+
+  /* rolled scroll with a wax seal, used as the document icon */
+  --scroll:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 72'%3E%3Cpath fill='%23f7e7bd' stroke='%237a5524' stroke-width='2' d='M13 12H51Q47 36 51 60H13Q17 36 13 12Z'/%3E%3Cg stroke='%23906c38' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M22 23H42M21 30H43M22 37H40M22 44H34'/%3E%3C/g%3E%3Cg fill='%23d9b873' stroke='%237a5524' stroke-width='2'%3E%3Crect x='7' y='5' width='50' height='10' rx='5'/%3E%3Crect x='7' y='57' width='50' height='10' rx='5'/%3E%3C/g%3E%3Cg fill='%236b3f17'%3E%3Ccircle cx='5' cy='10' r='4'/%3E%3Ccircle cx='59' cy='10' r='4'/%3E%3Ccircle cx='5' cy='62' r='4'/%3E%3Ccircle cx='59' cy='62' r='4'/%3E%3C/g%3E%3Ccircle cx='43' cy='49' r='8' fill='%238b1a1a'/%3E%3Ccircle cx='43' cy='49' r='4' fill='none' stroke='%23d9a441' stroke-width='1.5'/%3E%3C/svg%3E");
+
+  /* wooden roller with gold end caps */
+  --caps:linear-gradient(90deg,var(--gold) 0 .7rem,transparent .7rem calc(100% - .7rem),var(--gold) calc(100% - .7rem));
+  --rod:linear-gradient(180deg,#8a5a2b,#e2bd7c 35%,#7a4a1f 75%,#4a2a10);
+}
+
+/* ---------- Parchment sections ---------- */
+main>section.wrap:not(#contact){
+  font-family:var(--royal-body);font-size:1.1rem;color:var(--sepia);
+  background:
+    radial-gradient(ellipse at center,transparent 55%,#7a4a1a55),
+    radial-gradient(circle at 18% 22%,#b88a4222,transparent 30%),
+    radial-gradient(circle at 82% 70%,#8a5a2226,transparent 34%),
+    var(--parch);
+  box-shadow:inset 0 0 0 3px var(--gold),inset 0 0 0 8px var(--parch),inset 0 0 0 9px var(--sepia-soft);
+}
+main>section:not(.hero) h2{
+  --head:var(--sepia);
+  font-family:var(--royal-title);letter-spacing:.02em;
+}
+/* gold ink sweeps across each heading */
+main>section:not(.hero) h2{--coral:var(--gold)}
+
+/* floating tiles become royal wax seals */
+main>section:nth-of-type(2)::before,
+main>section:nth-of-type(2)::after{
+  border-radius:50%;
+  background:radial-gradient(circle,#a82a22 0 30%,var(--gold) 32% 36%,#8b1a1a 38% 62%,#5c0d0d 64%);
+  box-shadow:inset 0 0 0 4px #5c0d0d,0 10px 18px #3b271255;
+}
+
+/* ---------- Document scrolls ---------- */
+.grid{gap:2rem 1.75rem}
+#latest{padding-inline:1rem}
+#latest .card,#all .card{
+  position:relative;align-items:center;text-align:center;
+  margin-block:.6rem;padding:2rem 1.4rem;border-radius:2px;
+  color:var(--sepia);
+  background:
+    linear-gradient(90deg,#8a5a2255,transparent 14% 86%,#8a5a2255),
+    var(--parch-light);
+  box-shadow:0 14px 24px #3b271240;
+}
+/* rollers at the top and bottom of each scroll */
+#latest .card::after,#all .card::after,
+#latest .card,#all .card{background-clip:padding-box}
+#latest .card::after,#all .card::after{
+  content:"";position:absolute;left:-.55rem;right:-.55rem;top:-.55rem;bottom:-.55rem;
+  pointer-events:none;
+  background:
+    var(--caps) top/100% 1.1rem no-repeat,var(--caps) bottom/100% 1.1rem no-repeat,
+    var(--rod) top/100% 1.1rem no-repeat,var(--rod) bottom/100% 1.1rem no-repeat;
+  border-radius:.55rem;
+}
+/* the document icon */
+.card::before{
+  width:4rem;height:4.5rem;border-radius:0;
+  background:var(--scroll) center/contain no-repeat;
+  filter:drop-shadow(0 4px 4px #3b271255);
+  transition:transform var(--medium) var(--ease);
+}
+.card h3{font:800 1.3rem/1.3 var(--royal-title);color:var(--wine)}
+#latest .card small,#all .card small{color:var(--sepia-soft);font-style:italic}
+.card .actions{justify-content:center}
+
+#latest .card:hover,#latest .card:focus-within,
+#all .card:hover,#all .card:focus-within{
+  color:var(--sepia);
+  background:linear-gradient(90deg,#8a5a2240,transparent 14% 86%,#8a5a2240),#fff6da;
+  box-shadow:0 22px 34px #3b271259,0 0 28px #f3d98aaa;
+}
+#latest .card:hover small,#latest .card:focus-within small,
+#all .card:hover small,#all .card:focus-within small{color:var(--sepia-soft)}
+.card:hover::before,.card:focus-within::before{transform:rotate(-8deg) scale(1.12)}
+
+/* ---------- Buttons, search and filters ---------- */
+#latest .card .btn,#all .card .btn,#filters .btn,.bar .btn{
+  font-family:var(--royal-body);font-size:1rem;border-radius:4px;
+  border:1.5px solid var(--sepia-soft);color:var(--sepia);background:transparent;
+}
+#latest .card .btn:hover,#all .card .btn:hover,#filters .btn:hover,.bar .btn:hover{
+  background:var(--wine);border-color:var(--gold);color:var(--parch-light);
+}
+#latest .card a.btn.gold,#all .card a.btn.gold,
+#filters .btn[aria-pressed=true]{
+  background:var(--wine);border-color:var(--gold);color:var(--parch-light);
+}
+#latest .card a.btn.gold:hover,#all .card a.btn.gold:hover{background:#8d1f1f}
+.card .gold::after{background:var(--gold-light);color:var(--wine)}
+
+input[type=search]{
+  font-family:var(--royal-body);color:var(--sepia);background:var(--parch-light);
+  border:2px solid var(--parch-dark);border-radius:4px;box-shadow:inset 0 2px 8px #3b27122b;
+}
+input[type=search]::placeholder{color:var(--sepia-soft)}
+
+/* ---------- About: throne hall ---------- */
+main>.band{
+  font-family:var(--royal-body);color:var(--parch-light);
+  background:radial-gradient(ellipse at 50% 0,#7a1c1c,#2a0a0a 75%);
+  box-shadow:inset 0 0 0 3px var(--gold),inset 0 0 0 8px #2a0a0a,inset 0 0 0 9px var(--gold);
+}
+.band::before{border-top-color:var(--gold);box-shadow:0 -1rem 0 #8a6a1f}
+.band h2{--head:var(--parch-light)}
+main>section.band:not(.hero) h2{--head:var(--gold-light)}
+
+/* ---------- Contact: candlelight ---------- */
+main>#contact{
+  font-family:var(--royal-body);font-size:1.2rem;color:var(--parch-light);
+  background:
+    radial-gradient(ellipse 55% 70% at 50% 100%,#e89a3c88,transparent 75%),
+    repeating-linear-gradient(90deg,#0000 0 58px,#0005 58px 60px),
+    var(--wood);
+  box-shadow:inset 0 0 0 3px var(--gold);
+}
+main>section#contact:not(.hero) h2{--head:var(--gold-light)}
+#contact a{
+  background:var(--parch-light);color:var(--wine);
+  border:2px solid var(--gold);border-radius:4px;box-shadow:0 0 18px #f3d98a66;
+}
+
+/* ---------- Footer ---------- */
+footer{background:#1c0d06;color:var(--gold-light);font-family:var(--royal-title);font-style:normal}
+footer::before{border-top-color:var(--gold)}
+
+/* ---------- Document viewer ---------- */
+dialog{background:var(--parch-light);border:4px solid var(--gold);border-radius:8px}
+.bar{background:var(--rod) bottom/100% .4rem no-repeat,var(--parch);color:var(--sepia);font-family:var(--royal-body);padding-bottom:1.1rem}
+.bar a{color:var(--wine)}
+dialog[open]{animation:unroll .7s var(--ease) backwards}
+
+/* ---------- New animations ---------- */
+/* each scroll unrolls from the middle */
+.js .reveal.show .card{animation:unroll .9s var(--ease) backwards}
+.js .reveal.show .card:nth-child(2){animation-delay:.15s}
+.js .reveal.show .card:nth-child(3){animation-delay:.3s}
+.js .reveal.show .card:nth-child(n+4){animation-delay:.45s}
+@keyframes unroll{
+  from{opacity:0;clip-path:inset(48% -2rem 48% -2rem)}
+  to{opacity:1;clip-path:inset(-2rem -2rem -2rem -2rem)}
+}
+/* candle flicker behind the contact section */
+main>#contact::after{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 35% 50% at 50% 100%,#ffc36b55,transparent 70%);
+  animation:flicker 2.4s ease-in-out infinite alternate;
+}
+@keyframes flicker{0%{opacity:.4}30%{opacity:.9}55%{opacity:.6}100%{opacity:1}}
+
+@media (prefers-reduced-motion:reduce){
+  .js main>section.reveal.show:not(.hero) h2{background:none;color:var(--head)}
 }
