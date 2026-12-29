@@ -48,5 +48,13 @@ const DOCUMENTS = [
        date: "2026-12-29",
        description: "HFP topic 2 study notes.",
        file: "Political Authority.pdf"
+    },
+
+    {
+       title: "Civics & CE",
+       category: "HFP",
+       date: "2026-12-29",
+       description: "Citizenship & 5c framework study notes.",
+       file: "CCE Finals.pdf"
     }
 ];
