@@ -21,6 +21,7 @@
   --frame:clamp(.4rem,1.6vw,1.25rem);
   --space:clamp(3.5rem,8vw,6.5rem);
   --side:5vw;
+  --gif-ratio:768/513;
   --radius:clamp(1rem,2.5vw,2rem);
 
   --fast:.25s;
@@ -68,7 +69,7 @@ nav a:hover{background:var(--red-deep);transform:translateY(-2px)}
 /* ========== 4. HERO ========== */
 .hero{
   min-height:82vh;display:flex;flex-direction:column;justify-content:center;align-items:center;
-  gap:1.75rem;padding:4rem var(--side);text-align:center;color:var(--white);
+  gap:1.75rem;padding:4rem var(--side) 0;text-align:center;color:var(--white);
   background:radial-gradient(ellipse 60% 55% at 50% 25%,#e8432f99,transparent 75%),var(--dark);
 }
 /* sparkles */
@@ -83,14 +84,13 @@ nav a:hover{background:var(--red-deep);transform:translateY(-2px)}
     var(--star) 33% 11%/11px no-repeat;
   animation:twinkle var(--twinkle) ease-in-out infinite alternate;
 }
-/* glowing rising shape (original, replaces the mascot) */
+/* animated emperor GIF over a glowing shape */
 .hero::after{
-  content:"";position:absolute;z-index:-1;pointer-events:none;
-  left:50%;bottom:0;width:min(90%,44rem);aspect-ratio:2.6/1;translate:-50% 35%;
-  border-radius:50%;
-  background:radial-gradient(closest-side,var(--orange) 0 62%,var(--red) 63% 80%,var(--red-deep) 81% 99%,transparent);
-  box-shadow:0 0 90px #f0432faa;
-  animation:bob var(--float) ease-in-out infinite alternate;
+  content:"";flex:none;width:min(100%,40rem);aspect-ratio:var(--gif-ratio);
+  margin-top:-1rem;pointer-events:none;
+  background:
+    url("emperor.gif") center bottom/contain no-repeat,
+    radial-gradient(ellipse 50% 70% at 50% 100%,var(--orange) 0 55%,var(--red) 56% 78%,var(--red-deep) 79% 99%,transparent 100%);
 }
 h1{font:italic 800 clamp(3.5rem,15vw,11.5rem)/1.05 var(--font-title);white-space:nowrap;letter-spacing:-.03em}
 h1 b{font-weight:800}
@@ -103,7 +103,6 @@ h1 span:first-child{color:var(--coral)}
   border-block:1px solid #ffffff33;
 }
 .hero p::before,.hero p::after{content:"";flex:none;width:.8rem;height:.8rem;background:var(--star) center/contain}
-.hero .btn{margin-bottom:3rem}
 
 /* ========== 5. MAIN SECTIONS ========== */
 .wrap{padding:var(--space) max(var(--side),calc((100% - 70rem)/2))}
@@ -267,5 +266,6 @@ iframe{flex:1;width:100%;border:0}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .reveal{opacity:1;transform:none}
+  .hero::after{background-image:url("emperor-still.png"),radial-gradient(ellipse 50% 70% at 50% 100%,var(--orange) 0 55%,var(--red) 56% 78%,var(--red-deep) 79% 99%,transparent 100%)}
   .js .reveal.show h2{background:none;color:var(--head)}
 }
