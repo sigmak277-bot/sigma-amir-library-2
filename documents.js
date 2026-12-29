@@ -26,5 +26,11 @@ const DOCUMENTS = [
         description: "ECD study material.",
         file: "ECD part 2.pdf"
     }
-
+    {
+        title: "ECD Part 1",
+        category: "ECD",
+        date: "2026-12-27",
+        description: "ECD study material.",
+        file: "ECD part 1.pdf"
+    }
 ];
