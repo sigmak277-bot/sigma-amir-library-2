@@ -86,7 +86,7 @@ function render() {
   $('empty').hidden = found.length > 0;
 }
 
-['All', ...new Set(docs.map(d => d.category))].forEach(name => {
+['All', 'ECD', 'HFP', 'English', 'Stats', 'Rest'].forEach(name => {
   const b = el('button', name, 'btn');
   b.setAttribute('aria-pressed', name === category);
   b.onclick = () => {
