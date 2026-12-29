@@ -56,13 +56,5 @@ const DOCUMENTS = [
        date: "2026-12-29",
        description: "Citizenship & 5c framework study notes.",
        file: "CCE Finals.pdf"
-    },
-    
-    {
-       title: "Passages",
-       category: "English",
-       date: "2026-12-29",
-       description: "Precise answers of passages.",
-       file: "Passages.pdf"
     }
 ];
