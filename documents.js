@@ -40,5 +40,5 @@ const DOCUMENTS = [
     date: "2026-12-29",
     description: "HFP topic 1 study notes.",
     file: "Age of Discovery.pdf"
-},
+}
 ];
