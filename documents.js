@@ -32,7 +32,7 @@ const DOCUMENTS = [
         date: "2026-12-29",
         description: "ECD Part 1 study material.",
         file: "ECD part 1.pdf"
-    }
+    },
 
   {
     title: "Age of Discovery",
