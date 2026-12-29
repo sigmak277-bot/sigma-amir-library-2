@@ -1,23 +1,30 @@
-// YOUR DOCUMENT LIST. To publish, copy one block, paste it at the top and change the text.
-// date format: YYYY-MM-DD. file: the exact name and folder (capital letters matter).
+// YOUR DOCUMENT LIST
+// Add new documents by copying one complete block.
+
 const DOCUMENTS = [
-  {
-    title: "Statistics ",
-    category: "Study Notes",
-    date: "2026-12-29",
-    description: "Stats notes according to finals pattern.",
-    file: "Statistics Finals.pdf"
-  },
-  {
-    title: "English ",
-    category: "Study Notes",
-    date: "2026-12-28",
-    description: "English prep for finals.",
-    file: "English Finals.pdf"
-  },
-  {
-    date: "2026-12-27",
-    description: "Detailed notes after mids syllabus.",
-    file: "ECD part 2.pdf"
-  },
+
+    {
+        title: "Statistics Finals",
+        category: "Stats",
+        date: "2026-12-29",
+        description: "Statistics notes according to finals pattern.",
+        file: "Statistics Finals.pdf"
+    },
+
+    {
+        title: "English Finals",
+        category: "English",
+        date: "2026-12-28",
+        description: "English final examination notes.",
+        file: "English Finals.pdf"
+    },
+
+    {
+        title: "ECD Part 2",
+        category: "ECD",
+        date: "2026-12-27",
+        description: "ECD study material.",
+        file: "ECD part 2.pdf"
+    }
+
 ];
