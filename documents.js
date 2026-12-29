@@ -1,5 +1,4 @@
-// YOUR DOCUMENT LIST
-// Add new documents by copying one complete block.
+// Σ-AMIR DOCUMENT LIBRARY
 
 const DOCUMENTS = [
 
@@ -15,7 +14,7 @@ const DOCUMENTS = [
         title: "English Finals",
         category: "English",
         date: "2026-12-28",
-        description: "English final examination notes.",
+        description: "English preparation for finals.",
         file: "English Finals.pdf"
     },
 
@@ -23,15 +22,16 @@ const DOCUMENTS = [
         title: "ECD Part 2",
         category: "ECD",
         date: "2026-12-27",
-        description: "ECD study material.",
+        description: "Detailed notes after mids syllabus.",
         file: "ECD part 2.pdf"
-    }
-     
+    },
+
     {
-        title: "ECD Part 1 ",
+        title: "ECD Part 1",
         category: "ECD",
-        date: "2026-12-27",
-        description: "ECD study material.",
+        date: "2026-12-29",
+        description: "ECD Part 1 study material.",
         file: "ECD part 1.pdf"
     }
+
 ];
