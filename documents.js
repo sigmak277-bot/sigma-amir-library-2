@@ -40,5 +40,13 @@ const DOCUMENTS = [
        date: "2026-12-29",
        description: "HFP topic 1 study notes.",
        file: "Age of Discovery.pdf"
+    },
+    
+    {
+       title: "Political Authority",
+       category: "HFP",
+       date: "2026-12-29",
+       description: "HFP topic 2 study notes.",
+       file: "Political Authority.pdf"
     }
 ];
