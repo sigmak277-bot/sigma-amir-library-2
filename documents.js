@@ -64,5 +64,12 @@ const DOCUMENTS = [
        date: "2026-12-29",
        description: "Precise answers of passages.",
        file: "Passages.pdf"
+    },
+     {
+       title: "Statistics Definitions",
+       category: "Stats",
+       date: "2026-12-29",
+       description: "Defines and formulas of stats.",
+       file: "Statistics Definitions.pdf"
     }
 ];
